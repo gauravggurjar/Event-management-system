@@ -49,13 +49,13 @@ export function Navbar() {
                 <Sparkles className="w-5 h-5 text-indigo-400 group-hover:rotate-12 transition-transform" />
               </div>
             </div>
-            <span className="text-2xl font-extrabold tracking-tight text-white">
+            <span className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               Event<span className="text-gradient">ly</span>
             </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1 bg-slate-900/60 p-1.5 rounded-full border border-slate-800/80">
+          <nav className="hidden md:flex items-center gap-1 bg-slate-200/70 dark:bg-slate-900/60 p-1.5 rounded-full border border-slate-300/80 dark:border-slate-800/80">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
@@ -65,7 +65,7 @@ export function Navbar() {
                   className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                     isActive
                       ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md shadow-indigo-500/20'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                      : 'text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-300/60 dark:hover:bg-slate-800/60'
                   }`}
                 >
                   {link.name}
@@ -157,10 +157,10 @@ export function Navbar() {
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/80 transition-colors"
+              className="p-2 rounded-xl text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/80 dark:hover:bg-slate-800/80 transition-colors"
               title="Toggle Theme"
             >
-              {theme === 'dark' ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-indigo-400" />}
+              {theme === 'dark' ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-indigo-500" />}
             </button>
 
             {/* Create Event Button */}
